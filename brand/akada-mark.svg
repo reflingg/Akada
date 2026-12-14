@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Akada mark: an open book standing on its pages forms the A; a highlighter stroke is the crossbar. -->
+  <rect width="512" height="512" rx="116" fill="#1f4d3a"/>
+  <path d="M148 394 L256 122 L364 394" fill="none" stroke="#f4efe4" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="160" y="276" width="206" height="50" rx="10" fill="#f3cd4f" transform="rotate(-7 263 301)"/>
+</svg>

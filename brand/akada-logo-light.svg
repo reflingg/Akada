@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 478 160">
+  <!-- Akada logo (mark + name) for light backgrounds. The name uses the Fraunces font (Google Fonts). -->
+  <style>@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;display=swap");</style>
+  <g transform="scale(0.3125)">
+    <rect width="512" height="512" rx="116" fill="#1f4d3a"/>
+    <path d="M148 394 L256 122 L364 394" fill="none" stroke="#f4efe4" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="160" y="276" width="206" height="50" rx="10" fill="#f3cd4f" transform="rotate(-7 263 301)"/>
+  </g>
+  <text x="194" y="116" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="120" letter-spacing="-3.6" fill="#1c1b18">akada</text>
+</svg>

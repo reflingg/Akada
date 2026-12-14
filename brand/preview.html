@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akada logo concepts</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+  :root { --paper:#f4efe4; --ink:#1c1b18; --green:#1f4d3a; --marker:#f3cd4f; --night:#151a17; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 "IBM Plex Sans", system-ui, sans-serif; }
+  main { max-width:1080px; margin:0 auto; padding:32px 16px 64px; }
+  h1 { font:600 34px "Fraunces", serif; margin:0 0 4px; }
+  .sub { color:#5d574c; margin:0 0 28px; }
+  .concept { border-top:1.5px solid var(--ink); padding:24px 0 32px; }
+  .concept h2 { font:600 22px "Fraunces", serif; margin:0; }
+  .concept p { margin:4px 0 18px; color:#5d574c; max-width:60ch; }
+  .row { display:flex; flex-wrap:wrap; gap:20px; align-items:center; }
+  .tile { display:flex; align-items:center; justify-content:center; gap:22px; padding:22px 28px; border-radius:14px; }
+  .light { background:#fbf8f1; border:1px solid #dcd2bf; }
+  .dark { background:var(--night); }
+  .sizes { display:flex; align-items:flex-end; gap:14px; }
+  .word { font:600 64px/1 "Fraunces", serif; letter-spacing:-.03em; }
+  .dark .word { color:var(--paper); }
+  .tag { display:block; font:500 12px "IBM Plex Mono", monospace; letter-spacing:.08em; text-transform:uppercase; color:#8f8778; margin-top:8px; }
+  .lock { display:flex; align-items:center; gap:16px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- 1. Book A: an open book standing on its pages makes the A; a highlighter stroke is the crossbar. -->
+  <symbol id="book-a" viewBox="0 0 512 512">
+    <rect width="512" height="512" rx="116" fill="#1f4d3a"/>
+    <path d="M148 394 L256 122 L364 394" fill="none" stroke="#f4efe4" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="160" y="276" width="206" height="50" rx="10" fill="#f3cd4f" transform="rotate(-7 263 301)"/>
+  </symbol>
+  <!-- 2. Highlighted a: a round lowercase a, underlined with a highlighter swipe. -->
+  <symbol id="hl-a" viewBox="0 0 512 512">
+    <rect width="512" height="512" rx="116" fill="#1f4d3a"/>
+    <rect x="112" y="330" width="296" height="62" rx="12" fill="#f3cd4f" transform="rotate(-5 260 361)"/>
+    <circle cx="232" cy="276" r="86" fill="none" stroke="#f4efe4" stroke-width="56"/>
+    <path d="M346 186 V366" fill="none" stroke="#f4efe4" stroke-width="56" stroke-linecap="round"/>
+  </symbol>
+  <!-- 3. Reader: a head (the bright idea) over an open book. -->
+  <symbol id="reader" viewBox="0 0 512 512">
+    <rect width="512" height="512" rx="116" fill="#1f4d3a"/>
+    <circle cx="256" cy="166" r="50" fill="#f3cd4f"/>
+    <path d="M256 304 Q184 250 108 276 V372 Q184 346 256 400 Q328 346 404 372 V276 Q328 250 256 304 Z M256 304 V400" fill="none" stroke="#f4efe4" stroke-width="34" stroke-linejoin="round" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<main>
+  <h1>Akada: logo concepts</h1>
+  <p class="sub">Three simple marks in the app's colours: forest green, paper cream and highlighter yellow. Each is shown as an app icon, at small sizes, and next to the name.</p>
+
+  <section class="concept">
+    <h2>1. Book A</h2>
+    <p>An open book standing on its pages forms the letter A. A highlighter stroke makes the crossbar, the habit of every serious student.</p>
+    <div class="row">
+      <div class="tile light"><svg width="160" height="160"><use href="#book-a"/></svg></div>
+      <div class="tile light sizes"><svg width="64" height="64"><use href="#book-a"/></svg><svg width="40" height="40"><use href="#book-a"/></svg><svg width="24" height="24"><use href="#book-a"/></svg><svg width="16" height="16"><use href="#book-a"/></svg></div>
+      <div class="tile light lock"><svg width="72" height="72"><use href="#book-a"/></svg><span class="word">akada<span class="tag">Study like an akada</span></span></div>
+      <div class="tile dark lock"><svg width="72" height="72"><use href="#book-a"/></svg><span class="word">akada</span></div>
+    </div>
+  </section>
+
+  <section class="concept">
+    <h2>2. Highlighted a</h2>
+    <p>A clean, round lowercase "a" with a highlighter swipe underneath, like a key word marked in your notes.</p>
+    <div class="row">
+      <div class="tile light"><svg width="160" height="160"><use href="#hl-a"/></svg></div>
+      <div class="tile light sizes"><svg width="64" height="64"><use href="#hl-a"/></svg><svg width="40" height="40"><use href="#hl-a"/></svg><svg width="24" height="24"><use href="#hl-a"/></svg><svg width="16" height="16"><use href="#hl-a"/></svg></div>
+      <div class="tile light lock"><svg width="72" height="72"><use href="#hl-a"/></svg><span class="word">akada<span class="tag">Study like an akada</span></span></div>
+      <div class="tile dark lock"><svg width="72" height="72"><use href="#hl-a"/></svg><span class="word">akada</span></div>
+    </div>
+  </section>
+
+  <section class="concept">
+    <h2>3. Reader</h2>
+    <p>A bright idea above an open book: a person reading. Friendly and easy to recognise.</p>
+    <div class="row">
+      <div class="tile light"><svg width="160" height="160"><use href="#reader"/></svg></div>
+      <div class="tile light sizes"><svg width="64" height="64"><use href="#reader"/></svg><svg width="40" height="40"><use href="#reader"/></svg><svg width="24" height="24"><use href="#reader"/></svg><svg width="16" height="16"><use href="#reader"/></svg></div>
+      <div class="tile light lock"><svg width="72" height="72"><use href="#reader"/></svg><span class="word">akada<span class="tag">Study like an akada</span></span></div>
+      <div class="tile dark lock"><svg width="72" height="72"><use href="#reader"/></svg><span class="word">akada</span></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
