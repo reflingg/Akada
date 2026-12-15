@@ -1,6 +1,6 @@
 // Service worker: makes the app work offline.
 // Bump VERSION whenever you change files, so phones download the new version.
-const VERSION = "v11";
+const VERSION = "v12";
 const CACHE = `cbt-${VERSION}`;
 
 const KATEX = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist";
