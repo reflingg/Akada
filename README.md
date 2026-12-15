@@ -1,6 +1,6 @@
-# Akada
+# Bookwise
 
-Study like an akada: notes, practice questions and timed CBT exams for AFIT students
+Study wise: notes, practice questions and timed CBT exams for AFIT students
 (Faculty of Computing for now). A web app (PWA) that works offline.
 
 ## Try it

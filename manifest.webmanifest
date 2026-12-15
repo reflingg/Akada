@@ -1,7 +1,7 @@
 {
-  "name": "Akada",
-  "short_name": "Akada",
-  "description": "Study like an akada: notes, practice questions and timed CBT exams for your courses. Works offline.",
+  "name": "Bookwise",
+  "short_name": "Bookwise",
+  "description": "Study wise: notes, practice questions and timed CBT exams for your courses. Works offline.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

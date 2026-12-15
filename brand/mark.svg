@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Bookwise mark: a B drawn in one pen stroke; a highlighter stroke is its middle bar. -->
+  <rect width="512" height="512" rx="116" fill="#1f4d3a"/>
+  <path d="M258 258 A68 68 0 0 0 258 122 H166 V394 H278 A68 68 0 0 0 278 258" fill="none" stroke="#f4efe4" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="146" y="233" width="168" height="50" rx="10" fill="#f3cd4f" transform="rotate(-7 230 258)"/>
+</svg>

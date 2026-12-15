@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const CONFIG = window.APP_CONFIG || { name: "Akada", tagline: "" };
+  const CONFIG = window.APP_CONFIG || { name: "Bookwise", tagline: "" };
   const COURSES = window.COURSES || [];
   const SCHOOLS = window.SCHOOLS || [];
   const Auth = window.Auth;
@@ -322,7 +322,7 @@
     return `
       <header class="topbar">
         <a class="brand" href="#/">
-          <img src="./icons/akada-mark.svg" alt="" width="36" height="36">
+          <img src="./icons/mark.svg" alt="" width="36" height="36">
           <span><strong>${esc(CONFIG.name)}</strong><small>${esc(brandLine())}</small></span>
         </a>
         <div class="topbar-right">
@@ -349,7 +349,7 @@
     return `
       <main class="auth ${extraClass}">
         <a class="auth-brand" href="#/welcome">
-          <img src="./icons/akada-mark.svg" alt="" width="40" height="40">
+          <img src="./icons/mark.svg" alt="" width="40" height="40">
           <strong>${esc(CONFIG.name)}</strong>
         </a>
         ${inner}

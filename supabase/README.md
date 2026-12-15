@@ -6,7 +6,7 @@ are saved on that one device only.
 ## 1. Create the project (free)
 
 1. Go to <https://supabase.com> and sign up (GitHub sign-in is quickest).
-2. Click **New project**. Name it `akada`, set a strong database password (save it in a password
+2. Click **New project**. Name it `bookwise`, set a strong database password (save it in a password
    manager), and pick the region closest to Nigeria (for example **West EU (Ireland)** or **Europe (Frankfurt)**).
 3. Wait about 2 minutes for it to start.
 
@@ -19,7 +19,7 @@ are saved on that one device only.
 
 Open **Authentication** → **URL Configuration**:
 
-- **Site URL**: your live web address (for example `https://akada.ng`). While testing on your
+- **Site URL**: your live web address (for example `https://bookwise.ng`). While testing on your
   computer, use `http://localhost:8000`.
 - **Redirect URLs**: add both `http://localhost:8000/**` and your live address followed by `/**`.
 

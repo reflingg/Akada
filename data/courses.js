@@ -4,8 +4,8 @@
 // ============================================================
 
 window.APP_CONFIG = {
-  name: "Akada",
-  tagline: "Study like an akada",
+  name: "Bookwise",
+  tagline: "Study wise",
   // Accounts. Paste your Supabase project's URL and anon (public) key here (see supabase/README.md).
   // While these are empty the app runs in demo mode: accounts are saved on this device only.
   supabase: { url: "", anonKey: "" },

@@ -749,7 +749,7 @@ a.course-row:hover .course-go { transform: translateX(4px); color: var(--ink); }
   .account-actions .btn { flex: 1; }
 }
 
-/* ============ Akada wordmark: the name is set in lowercase, like the logo ============ */
+/* ============ Bookwise wordmark: the name is set in lowercase, like the logo ============ */
 .brand strong, .auth-brand strong { text-transform: lowercase; letter-spacing: -.03em; }
 .brand strong { font-size: 23px; line-height: 1.05; }
 .auth-brand strong { font-size: 26px; }
