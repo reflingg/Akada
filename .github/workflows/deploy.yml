@@ -1,0 +1,55 @@
+# Builds the topic PDFs with Typst and publishes the app (with its PDFs) to GitHub Pages.
+# Runs on every push to main. In the repo: Settings > Pages > Source: "GitHub Actions".
+name: Build PDFs and deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  TYPST_VERSION: v0.15.1
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Typst
+        run: |
+          curl -sSL -o typst.tar.xz "https://github.com/typst/typst/releases/download/${TYPST_VERSION}/typst-x86_64-unknown-linux-musl.tar.xz"
+          tar -xf typst.tar.xz
+          sudo mv typst-x86_64-unknown-linux-musl/typst /usr/local/bin/
+          typst --version
+
+      - name: Build PDFs
+        run: python3 pdf/build.py
+
+      - name: Collect the site
+        run: |
+          mkdir site
+          cp -r index.html manifest.webmanifest sw.js .nojekyll css js data icons pdfs site/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

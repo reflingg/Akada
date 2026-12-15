@@ -15,3 +15,15 @@ python -m http.server 8000
 ```
 
 Then open http://localhost:8000.
+
+## PDFs
+
+Every topic in `data/notes/` becomes a designed PDF (`pdf/template.typ`). GitHub builds them
+on every push (`.github/workflows/deploy.yml`). To build them on your computer you need
+[Typst](https://github.com/typst/typst/releases):
+
+```bash
+python pdf/build.py
+```
+
+PDFs are written to `pdfs/<course>/<topic>.pdf`.

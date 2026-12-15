@@ -847,3 +847,9 @@ a.course-row:hover .course-go { transform: translateX(4px); color: var(--ink); }
 .guest-link { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; margin: 14px 0 0; padding: 10px; border: 0; background: none; font: 500 15px var(--sans); color: var(--ink-2); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rule-strong); }
 .guest-link:hover { color: var(--green); text-decoration-color: currentColor; }
 .auth-actions .guest-link { margin-top: 2px; }
+
+/* ---------- PDF download on a note ---------- */
+.note-meta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.note-pdf { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1.5px solid var(--ink); border-radius: 999px; font: 600 13px var(--sans); color: var(--ink); text-decoration: none; }
+.note-pdf:hover { background: var(--ink); color: var(--paper); }
+.note-pdf svg { width: 16px; height: 16px; }

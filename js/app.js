@@ -121,6 +121,7 @@
     grid: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
     left: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     right: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    download: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     close: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   };
 
@@ -1030,7 +1031,10 @@
           <header class="note-head">
             <span class="sheet-code">${esc(course.code)} · Topic ${topicNo}</span>
             <h1>${esc(note.topic)}</h1>
-            <p class="note-meta">${readMinutes(note)} min read</p>
+            <div class="note-meta-row">
+              <p class="note-meta">${readMinutes(note)} min read</p>
+              <a class="note-pdf" href="./pdfs/${esc(course.id)}/${slug(note.topic)}.pdf" download="${esc(course.code)} - ${esc(note.topic)}.pdf">${icon.download} Download PDF</a>
+            </div>
           </header>
           <div class="note-body">${md(note.body)}</div>
         </article>
