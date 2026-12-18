@@ -2,7 +2,7 @@
 // LAUNCH SCOPE: AFIT Faculty of Computing only. Other faculties come later
 // (the full list is in Desktop\Mobile\docs\data.js).
 // Programmes match AFIT's official list (afit.edu.ng/home/admissions/courses, Dec 2026),
-// which has no Artificial Intelligence or Aviation Management. "years" is the length of the degree.
+// which has no Artificial Intelligence or Aviation Management. Course lists: data/curriculum.js. "years" is the length of the degree.
 window.SCHOOLS = [
   {
     id: "afit",

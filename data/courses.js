@@ -86,7 +86,7 @@ window.COURSES = [
   },
   {
     id: "cos101",
-    code: "COS 101",
+    code: "CSC 101",
     title: "Introduction to Computer Science",
     duration: 30,
     questionsPerAttempt: 40,

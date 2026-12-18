@@ -853,3 +853,7 @@ a.course-row:hover .course-go { transform: translateX(4px); color: var(--ink); }
 .note-pdf { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1.5px solid var(--ink); border-radius: 999px; font: 600 13px var(--sans); color: var(--ink); text-decoration: none; }
 .note-pdf:hover { background: var(--ink); color: var(--paper); }
 .note-pdf svg { width: 16px; height: 16px; }
+
+/* ---------- Your courses, by semester ---------- */
+.semester-head { margin: 22px 0 8px; font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2); }
+.section-head + .semester-head { margin-top: 4px; }

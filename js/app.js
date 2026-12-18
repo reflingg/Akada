@@ -4,6 +4,7 @@
   const CONFIG = window.APP_CONFIG || { name: "Bookwise", tagline: "" };
   const COURSES = window.COURSES || [];
   const SCHOOLS = window.SCHOOLS || [];
+  const CURRICULUM = window.CURRICULUM || {};
   const Auth = window.Auth;
   const APP = document.getElementById("app");
   const MODAL = document.getElementById("modal-root");
@@ -776,8 +777,6 @@
         </tr>`;
     }).join("");
 
-    const ready = COURSES.filter((c) => c.questions.length).length;
-
     show(`
       ${topbar(`<button class="btn btn-ghost btn-sm ${installPrompt ? "" : "hidden"}" id="install-btn" data-action="install">Install app</button>`)}
       <main class="container">
@@ -787,12 +786,7 @@
           ${pitch()}
         </section>
 
-        <section>
-          <div class="section-head"><h2>Courses</h2><span>${ready} of ${COURSES.length} ready</span></div>
-          <ol class="course-list">
-            ${COURSES.map(courseRow).join("")}
-          </ol>
-        </section>
+        ${myCourses()}
 
         ${recent ? `
           <section>
@@ -802,6 +796,61 @@
       </main>
       <footer class="footer">Questions are for practice only. Always cross-check with your lecture notes.</footer>
     `);
+  }
+
+  // The student's own courses for their programme and level (data/curriculum.js), by semester,
+  // then any other ready courses under "More practice".
+  function myCourses() {
+    const terms = (CURRICULUM[profile.programme] || {})[profile.level];
+    const allCourses = (title, list) => `
+      <section>
+        <div class="section-head"><h2>${title}</h2><span>${list.filter((c) => c.questions.length).length} of ${list.length} ready</span></div>
+        <ol class="course-list">${list.map(courseRow).join("")}</ol>
+      </section>`;
+    if (!terms) return allCourses("Courses", COURSES);
+
+    const linked = new Set(terms.flat().map((x) => x.course).filter(Boolean));
+    const ready = (x) => x.course && courseById(x.course) && courseById(x.course).questions.length;
+    const semester = (name, list) => `
+      <h3 class="semester-head">${name}</h3>
+      <ol class="course-list">${list.map(curriculumRow).join("")}</ol>`;
+    const others = COURSES.filter((c) => !linked.has(c.id) && c.questions.length);
+
+    return `
+      <section>
+        <div class="section-head"><h2>Your courses</h2><span>${terms.flat().filter(ready).length} of ${terms.flat().length} ready</span></div>
+        ${semester("First semester", terms[0])}
+        ${terms[1] && terms[1].length ? semester("Second semester", terms[1]) : ""}
+      </section>
+      ${others.length ? allCourses("More practice", others) : ""}`;
+  }
+
+  const spacedCode = (code) => code.replace(/^([A-Z]+)(\d)/, "$1 $2");
+
+  function curriculumRow(x) {
+    const c = x.course && courseById(x.course);
+    const extra = x.status === "E" ? " · Elective" : "";
+    if (!c || !c.questions.length) {
+      return `
+        <li>
+          <div class="course-row disabled" aria-disabled="true">
+            <span class="course-code">${esc(spacedCode(x.code))}</span>
+            <span class="course-title">${esc(x.title)}</span>
+            <span class="course-meta">${x.units ? `${x.units} unit${x.units === 1 ? "" : "s"} · ` : ""}Coming soon${extra}</span>
+            <span class="course-go"></span>
+          </div>
+        </li>`;
+    }
+    const perAttempt = Math.min(c.questionsPerAttempt || c.questions.length, c.questions.length);
+    return `
+      <li>
+        <a class="course-row" href="#/course/${esc(c.id)}">
+          <span class="course-code">${esc(spacedCode(x.code))}</span>
+          <span class="course-title">${esc(x.title)}</span>
+          <span class="course-meta">${perAttempt} Qs · ${c.duration} min${extra}</span>
+          <span class="course-go" aria-hidden="true">→</span>
+        </a>
+      </li>`;
   }
 
   function courseRow(c) {
